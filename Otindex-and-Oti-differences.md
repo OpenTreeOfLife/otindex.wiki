@@ -22,7 +22,7 @@ The following 'tree' properties are actually properties of OTUs; not implemented
 
 **Other changes**:
 
-* search based on `ot:curator` now returns all curators for that study, not simply the last curator
+* multi-value properties (such as `ot:curator` or `ot:tag`) have all values in the database, not just one of the values
 * the `oti_tree_id` property was an internal database identifier that concatenated the study_id and tree_id. In Otindex, we store the NeXSON tree_id and study_id separately, and use both pieces of information to identify a tree. 
 * `ot:comment` is a study-level property, and therefore not returned in the list of tree properties
 * can call this method with POST or with GET
