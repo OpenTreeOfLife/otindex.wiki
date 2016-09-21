@@ -10,17 +10,18 @@ Method lists the searchable properties for trees and studies.
 
     $ curl -X POST https://api.opentreeoflife.org/v3/studies/properties
 
-Oti returns 19 study properties (17 documented) and 18 tree properties (17 documented). Otindex returns 10 study properties and 9 tree properties.  
+The biggest change is that otindex can search on **any** top-level study or tree property in phylesystem. See [this peyotl script](https://github.com/OpenTreeOfLife/peyotl/blob/master/scripts/phylesystem/ot_phylesystem_list_study_tree_properties.py) for a list of all properties. 
 
-Deprecated study properties (returned as searchable by oti, but never actually implemented): `ot:studyModified`, `ot:focalCladeOTTId`, `ot:studyLastEditor`, `ot:studyLabel`, `ot:authorContributed`, `ot:studyUploaded`, `ot:focalCladeTaxonName`, `is_deprecated`
+Oti returns 19 study properties (17 documented) and 18 tree properties (17 documented). Otindex returns 10 study properties and 9 tree properties (noting that we don't return the full list of all properties in phylesystem).  
 
-Deprecated tree properties (returned as searchable by oti, but never actually implemented): `ot:treeModified`, `is_deprecated`, `ot:treeLastEdited`
+**Deprecated study properties** (returned as searchable by oti, but never actually implemented): `ot:studyModified`, `ot:focalCladeOTTId`, `ot:studyLastEditor`, `ot:studyLabel`, `ot:authorContributed`, `ot:studyUploaded`, `ot:focalCladeTaxonName`, `is_deprecated`
+
+**Deprecated tree properties** (returned as searchable by oti, but never actually implemented): `ot:treeModified`, `is_deprecated`, `ot:treeLastEdited`
 
 The following 'tree' properties are actually properties of OTUs; not implemented in otindex: `ot:treebaseOTUId`, `ot:originalLabel`, 
 
-Other changes:
+**Other changes**:
 
-* you can search trees or studies on *any* top-level study or tree property in phylesystem. See [this peyotl script](https://github.com/OpenTreeOfLife/peyotl/blob/master/scripts/phylesystem/ot_phylesystem_list_study_tree_properties.py) for a list of all properties
 * search based on `ot:curator` now returns all curators for that study, not simply the last curator
 * the `oti_tree_id` property was an internal database identifier that concatenated the study_id and tree_id. In Otindex, we store the NeXSON tree_id and study_id separately, and use both pieces of information to identify a tree. 
 * `ot:comment` is a study-level property, and therefore not returned in the list of tree properties
