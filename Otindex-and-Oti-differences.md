@@ -31,7 +31,7 @@ Oti returns 19 study properties (17 documented), while otindex returns 53 study 
 These properties are in addition to the full list of NeXSON study-level properties: 
 
 * `ntrees`: number of trees in the study
-* `treebase_id`: extracted from the data deposit URL if the study comes from treebase
+* `treebaseId`: extracted from the data deposit URL if the study comes from treebase
 
 ##Tree properties
 
