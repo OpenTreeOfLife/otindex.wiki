@@ -1,4 +1,8 @@
-We have tried to replicate the OTI [v3 API study methods](https://github.com/OpenTreeOfLife/germinator/wiki/Studies-API-v3) in otindex. There are a few differences, some incompatible, described here. Many of the differences are due to deprecated (or proposed but never implemented) NeXSON properties. You can see details about the NeXSON properties in [this google spreadsheet](https://docs.google.com/spreadsheets/d/1JYmMTdhfLJ5nYbJqS-BaVkZ87AmwXH7BxKv3pCx16bo/edit#gid=401359824).
+*26/09/2016: This page is in progress and should not be taken as final documentation* 
+
+We have tried to replicate the OTI [v3 API study methods](https://github.com/OpenTreeOfLife/germinator/wiki/Studies-API-v3) in otindex. There are several differences, some incompatible. Many of the differences are due to deprecated (or proposed but never implemented) NeXSON properties. For more information about NeXSON, see the [NeXSON documentation](https://github.com/OpenTreeOfLife/phylesystem-api/wiki/NexSON) and also [this google spreadsheet](https://docs.google.com/spreadsheets/d/1JYmMTdhfLJ5nYbJqS-BaVkZ87AmwXH7BxKv3pCx16bo/edit#gid=401359824), which lists implementation status in each codebase.
+
+There are three methods implemented in oti: `find_studies`, `find_trees` and `properties`. See links to "studies" methods on the [OpenTree API documentation](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-of-Life-Web-APIs) page for official documentation about the v3 (oti) methods. 
 
 # find_studies
 
@@ -12,19 +16,39 @@ Method lists the searchable properties for trees and studies.
 
 The biggest change is that otindex can search on **any** top-level study or tree property in phylesystem. See [this peyotl script](https://github.com/OpenTreeOfLife/peyotl/blob/master/scripts/phylesystem/ot_phylesystem_list_study_tree_properties.py) for a list of all properties. 
 
-Oti returns 19 study properties (17 documented) and 18 tree properties (17 documented). Otindex returns 10 study properties and 9 tree properties (noting that we don't return the full list of all properties in phylesystem).  
+Oti returns 19 study properties (17 documented) and 18 tree properties (17 documented). Otindex returns 53 study properties and 32 tree properties. Here are the details of the added / deprecated properties. 
 
-**Deprecated study properties** (returned as searchable by oti, but never actually implemented): `ot:studyModified`, `ot:focalCladeOTTId`, `ot:studyLastEditor`, `ot:studyLabel`, `ot:authorContributed`, `ot:studyUploaded`, `ot:focalCladeTaxonName`, `is_deprecated`
+##Study properties##
 
-**Deprecated tree properties** (returned as searchable by oti, but never actually implemented): `ot:treeModified`, `is_deprecated`, `ot:treeLastEdited`
+**Deprecated properties:**
+* These properties are returned as searchable by oti, but never actually implemented: `ot:studyModified`, `ot:focalCladeOTTId`, `ot:studyLastEditor`, `ot:studyLabel`, `ot:authorContributed`, `ot:studyUploaded`, `ot:focalCladeTaxonName`, `is_deprecated`
+* `ot:candidateTreeForSynthesis`: this is now a boolean tree-level property, rather than a list of trees at the study-level
 
-The following 'tree' properties are actually properties of OTUs; not implemented in otindex: `ot:treebaseOTUId`, `ot:originalLabel`, 
+**New properties:**
 
-**Other changes**:
+These properties are in addition to the full list of NeXSON study-level properties: 
+
+* `ntrees`: number of trees in the study
+* `treebase_id`: extracted from the data deposit URL if the study comes from treebase
+
+##Tree properties
+
+**Deprecated properties:**
+
+* These properties were returned as searchable by oti, but never actually implemented: `ot:treeModified`, `is_deprecated`, `ot:treeLastEdited`, `ot:treebaseTreeId`
+* These 'tree' properties are actually properties of OTUs: `ot:treebaseOTUId`, `ot:originalLabel`, 
+* `ot:comment` is a study-level property
+* `ot:branchLengthTimeUnits` is a typo: in the NeXSONs, this is (singular) `ot:branchLengthTimeUnit`
+* `oti_tree_id` property was an internal oti database identifier that concatenated the study_id and tree_id. In Otindex, we store the NeXSON tree_id and study_id separately, and use both pieces of information to identify a tree. 
+
+**New properties:**
+
+* `ntips` : the number of OTUs in a tree
+* `proposed` : whether the tree has been proposed for synthesis; replaced `ot:candidateTreeForSynthesis` in the v3 methods. Note that proposed UI changes will almost certainly change the name / range of values of this property in future releases. 
+
+##Other changes##
 
 * multi-value properties (such as `ot:curator` or `ot:tag`) have all values in the database, not just one of the values
-* the `oti_tree_id` property was an internal database identifier that concatenated the study_id and tree_id. In Otindex, we store the NeXSON tree_id and study_id separately, and use both pieces of information to identify a tree. 
-* `ot:comment` is a study-level property, and therefore not returned in the list of tree properties
-* can call this method with POST or with GET
+* can now call this method with POST or with GET
 
 
