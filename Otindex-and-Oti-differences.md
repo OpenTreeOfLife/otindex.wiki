@@ -42,7 +42,7 @@ Oti returns 19 study properties (17 documented), while otindex returns 53 study 
 
 **Deprecated properties:**
 * These properties are returned as searchable by oti, but never actually implemented: `ot:studyModified`, `ot:focalCladeOTTId`, `ot:studyLastEditor`, `ot:studyLabel`, `ot:authorContributed`, `ot:studyUploaded`, `ot:focalCladeTaxonName`, `is_deprecated`
-* `ot:candidateTreeForSynthesis`: this is now a boolean tree-level property, rather than a list of trees at the study-level
+* `ot:candidateTreeForSynthesis`: this is now a tree-level property, rather than a list of trees at the study-level
 
 **New properties:**
 
@@ -66,7 +66,7 @@ Oti returns 18 tree properties (17 documented), while otindex returns 32 tree pr
 **New properties:**
 
 * `ntips` : the number of OTUs in a tree
-* `proposed` : whether the tree has been proposed for synthesis; replaced `ot:candidateTreeForSynthesis` in the v3 methods. Note that proposed UI changes will almost certainly change the name / range of values of this property in future releases. 
+* `proposed` : whether the tree has been proposed for synthesis; replaced `ot:candidateTreeForSynthesis` in the v3 methods. Currently a boolean. In near future, property name will change, and will become a string, representing one of many states, instead of a boolean. 
 
 ##Other changes##
 
