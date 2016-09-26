@@ -16,9 +16,11 @@ Method lists the searchable properties for trees and studies.
 
 The biggest change is that otindex can search on **any** top-level study or tree property in phylesystem. See [this peyotl script](https://github.com/OpenTreeOfLife/peyotl/blob/master/scripts/phylesystem/ot_phylesystem_list_study_tree_properties.py) for a list of all properties. 
 
-Oti returns 19 study properties (17 documented) and 18 tree properties (17 documented). Otindex returns 53 study properties and 32 tree properties. Here are the details of the added / deprecated properties. 
+Here are the details of the added / deprecated properties. 
 
 ##Study properties##
+
+Oti returns 19 study properties (17 documented), while otindex returns 53 study properties. 
 
 **Deprecated properties:**
 * These properties are returned as searchable by oti, but never actually implemented: `ot:studyModified`, `ot:focalCladeOTTId`, `ot:studyLastEditor`, `ot:studyLabel`, `ot:authorContributed`, `ot:studyUploaded`, `ot:focalCladeTaxonName`, `is_deprecated`
@@ -32,6 +34,8 @@ These properties are in addition to the full list of NeXSON study-level properti
 * `treebase_id`: extracted from the data deposit URL if the study comes from treebase
 
 ##Tree properties
+
+Oti returns 18 tree properties (17 documented), while otindex returns 32 tree properties. 
 
 **Deprecated properties:**
 
