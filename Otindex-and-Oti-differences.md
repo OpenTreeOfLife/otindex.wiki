@@ -2,7 +2,25 @@
 
 We have tried to replicate the OTI [v3 API study methods](https://github.com/OpenTreeOfLife/germinator/wiki/Studies-API-v3) in otindex. There are several differences, some incompatible. Many of the differences are due to deprecated (or proposed but never implemented) NeXSON properties. For more information about NeXSON, see the [NeXSON documentation](https://github.com/OpenTreeOfLife/phylesystem-api/wiki/NexSON) and also [this google spreadsheet](https://docs.google.com/spreadsheets/d/1JYmMTdhfLJ5nYbJqS-BaVkZ87AmwXH7BxKv3pCx16bo/edit#gid=401359824), which lists implementation status in each codebase.
 
-There are three methods implemented in oti: `find_studies`, `find_trees` and `properties`. See links to "studies" methods on the [OpenTree API documentation](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-of-Life-Web-APIs) page for official documentation about the v3 (oti) methods. 
+There are three methods implemented in oti: `find_studies`, `find_trees` and `properties`. See links to "studies" methods on the [OpenTree API documentation](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-of-Life-Web-APIs) page for official documentation about the v3 (oti) methods. Otindex implements these methods, along with an `about` methods that list properties of the phylesystem. 
+
+# about
+
+Returns information about the phylesystem
+
+     GET /studies/about
+
+Sample return:
+
+```json
+{
+   "number_curators": 146, 
+   "number_trees": 7902, 
+   "data_store_url": "https://github.com/opentreeoflife/phylesystem/", 
+   "number_studies": 3523, 
+   "number_otus": 3453839
+}
+```
 
 # find_studies
 
