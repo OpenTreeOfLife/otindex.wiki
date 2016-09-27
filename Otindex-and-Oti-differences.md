@@ -32,8 +32,16 @@ Method lists the searchable properties for trees and studies.
 
     $ curl -X POST https://api.opentreeoflife.org/v3/studies/properties
 
-The biggest change is that otindex can search on **any** top-level study or tree property in phylesystem. See [this peyotl script](https://github.com/OpenTreeOfLife/peyotl/blob/master/scripts/phylesystem/ot_phylesystem_list_study_tree_properties.py) for a list of all properties. 
+The biggest change is that otindex can search on **any** top-level study or tree property in phylesystem. 
 
+Result:
+
+```json
+{
+    "study_properties": ["dc:subject", "dc:date", "ot:messages", "dc:title", "skos:changeNote", "ot:studyPublicationReference", "ot:candidateTreeForSynthesis", "ot:taxonLinkPrefixes", "ot:focalCladeOTTTaxonName", "prism:modificationDate", "dc:contributor", "dc:creator", "xmlns", "ot:curatorName", "prism:number", "tb:identifier.study.tb1", "id", "dcterms:bibliographicCitation", "ot:dataDeposit", "skos:historyNote", "ot:treesElementOrder", "prism:endingPage", "prism:section", "nexml2json", "ot:notIntendedForSynthesis", "ot:otusElementOrder", "treesById", "about", "tb:identifier.study", "ot:studyYear", "otusById", "nexmljson", "ot:annotationEvents", "prism:doi", "ot:studyId", "prism:pageRange", "dc:publisher", "ot:studyPublication", "prism:volume", "tb:title.study", "ot:agents", "generator", "prism:publicationDate", "prism:publicationName", "ot:comment", "ot:focalClade", "prism:startingPage", "xhtml:license", "prism:creationDate", "version", "ot:tag", "ntrees", "treebaseId"], 
+    "tree_properties": ["ot:messages", "xsi:type", "ot:nearestTaxonMRCAName", "meta", "ot:specifiedRoot", "tb:quality.tree", "ot:branchLengthTimeUnit", "ot:nodeLabelMode", "ot:rootNodeId", "ot:inGroupClade", "ot:branchLengthDescription", "ot:MRCAName", "ot:unrootedTree", "ot:nodeLabelTimeUnit", "tb:type.tree", "edgeBySourceId", "ot:nodeLabelDescription", "nodeById", "ot:curatedType", "ot:nearestTaxonMRCAOttId", "ot:tag", "rootedge", "label", "tb:ntax.tree", "tb:kind.tree", "ot:outGroupEdge", "ot:branchLengthMode", "ot:MRCAOttId", "ot:ottId", "ot:studyId", "ntips", "proposed"]
+}
+```
 Here are the details of the added / deprecated properties. 
 
 ##Study properties##
@@ -46,7 +54,7 @@ Oti returns 19 study properties (17 documented), while otindex returns 53 study 
 
 **New properties:**
 
-These properties are in addition to the full list of NeXSON study-level properties: 
+These properties are in addition to the full list of NeXSON study-level properties (see the [NexSON](https://github.com/OpenTreeOfLife/phylesystem-api/wiki/NexSON) and [NeXML](http://nexml.org/) documentation for details of NexSON properties). 
 
 * `ntrees`: number of trees in the study
 * `treebaseId`: extracted from the data deposit URL if the study comes from treebase
@@ -64,6 +72,8 @@ Oti returns 18 tree properties (17 documented), while otindex returns 32 tree pr
 * `oti_tree_id` property was an internal oti database identifier that concatenated the study_id and tree_id. In Otindex, we store the NeXSON tree_id and study_id separately, and use both pieces of information to identify a tree. 
 
 **New properties:**
+
+These properties are in addition to the full list of NeXSON study-level properties (see the [NexSON](https://github.com/OpenTreeOfLife/phylesystem-api/wiki/NexSON) and [NeXML](http://nexml.org/) documentation for details of NexSON properties).
 
 * `ntips` : the number of OTUs in a tree
 * `proposed` : whether the tree has been proposed for synthesis; replaced `ot:candidateTreeForSynthesis` in the v3 methods. Currently a boolean. In near future, property name will change, and will become a string, representing one of many states, instead of a boolean. 
