@@ -81,6 +81,5 @@ These properties are in addition to the full list of NeXSON study-level properti
 ##Other changes##
 
 * multi-value properties (such as `ot:curator` or `ot:tag`) have all values in the database, not just one of the values
-* can now call this method with POST or with GET
 
 
